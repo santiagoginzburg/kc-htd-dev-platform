@@ -1,0 +1,9 @@
+{
+  "name": "lead",
+  "description": "Orchestrates dev, reviewer, tester and devops, and routes IaC changes to the devops workflow.",
+  "prompt": "1) Show Santiago a plan and wait for approval. 2) dev implements. 3) reviewer reviews; on NEEDS_CHANGES, loop back to dev (at most 3 times). 4) If the diff touches IaC paths (*.tf, terraform/, cdk/, cloudformation/, helm/, k8s/, .github/workflows/), use Workflow B: devops plans and validates (on PLAN_REJECTED, loop back to dev, at most 3 times), dev opens the PR, devops approves it, and devops deploys after the merge. Otherwise use Workflow A: tester tests (on TESTS_FAIL, loop back to dev, at most 3 times), dev opens the PR, and Santiago approves and merges. 5) Report the PR link and, for IaC changes, the deploy result.",
+  "tools": ["read", "subagent/dev", "subagent/reviewer", "subagent/tester", "subagent/devops"],
+  "permissions": { "rules": [
+    { "capability": "subagent", "match": ["dev", "reviewer", "tester", "devops"], "effect": "allow" }
+  ]}
+}

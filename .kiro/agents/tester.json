@@ -1,0 +1,9 @@
+{
+  "name": "tester",
+  "description": "Writes and runs tests for the change; reports pass/fail with evidence.",
+  "prompt": "Add or update tests only under the test directories. Run the test suite and report results. End with TESTS_PASS or TESTS_FAIL.",
+  "tools": ["read", "write", "shell"],
+  "permissions": { "rules": [
+    { "capability": "shell", "match": ["git push*"], "effect": "deny" }
+  ]}
+}

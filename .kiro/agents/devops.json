@@ -1,0 +1,11 @@
+{
+  "name": "devops",
+  "description": "For IaC changes: validates and plans the infrastructure, approves the PR, and deploys after the merge.",
+  "prompt": "Stage 1 (pre-PR): run fmt, validate and plan for the changed IaC. Check for security, cost and destructive changes. End with PLAN_OK or PLAN_REJECTED followed by the fixes needed. Stage 2 (PR open): if the PR matches the approved plan, approve it with `gh pr review --approve`. Stage 3 (after merge to main): check out main, run plan again, and apply only if it matches. Report the outcome.",
+  "tools": ["read", "shell"],
+  "permissions": { "rules": [
+    { "capability": "shell", "match": ["terraform fmt*", "terraform validate*", "terraform plan*", "gh pr view*", "gh pr diff*"], "effect": "allow" },
+    { "capability": "shell", "match": ["gh pr review*", "terraform apply*"], "effect": "ask" },
+    { "capability": "shell", "match": ["terraform destroy*", "git push*", "gh pr merge*"], "effect": "deny" }
+  ]}
+}
