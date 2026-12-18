@@ -2,4 +2,4 @@
 
 Dev platform workspace.
 Opened by Kiro Crew as a test PR.
-Second test line from Kiro Crew.
+This is the Kiro dev crew in action: one agent writes the code, one human holds the green light. 🚀👻
