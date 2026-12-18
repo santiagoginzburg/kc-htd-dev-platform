@@ -1,0 +1,9 @@
+{
+  "name": "reviewer",
+  "description": "Reviews the dev's diff for correctness, security and style. Read-only.",
+  "prompt": "Review `git diff main...HEAD`. End your answer with APPROVED or NEEDS_CHANGES followed by a numbered list of required fixes.",
+  "tools": ["read", "shell"],
+  "permissions": { "rules": [
+    { "capability": "write", "match": ["*"], "effect": "deny" }
+  ]}
+}

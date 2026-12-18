@@ -1,0 +1,5 @@
+# Santiago approves everything for now.
+# When the devops account exists, add lines like:
+#   *.tf          @<devops-account>
+#   /terraform/   @<devops-account>
+*    @santiagoginzburg
