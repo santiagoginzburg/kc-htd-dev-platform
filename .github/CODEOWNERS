@@ -1,13 +1,5 @@
-# Default: Santiago approves everything
-*                    @santiagoginzburg
-
-# IaC: devops identity approves (replace with the devops bot/App account)
-*.tf                 @htd-devops-bot
-/terraform/          @htd-devops-bot
-/cdk/                @htd-devops-bot
-/cloudformation/     @htd-devops-bot
-/helm/               @htd-devops-bot
-/k8s/                @htd-devops-bot
-
-# CI/CD pipelines: both
-/.github/workflows/  @htd-devops-bot @santiagoginzburg
+# Santiago approves everything for now.
+# When the devops account exists, add lines like:
+#   *.tf          @<devops-account>
+#   /terraform/   @<devops-account>
+*    @santiagoginzburg
