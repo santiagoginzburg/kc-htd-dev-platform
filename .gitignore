@@ -1,3 +1,6 @@
 .kirocrew/
 .envrc
 .DS_Store
+.env*
+*.key
+*.pem
