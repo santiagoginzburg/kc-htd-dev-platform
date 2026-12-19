@@ -5,6 +5,6 @@
   "tools": ["read", "subagent/dev", "subagent/reviewer", "subagent/tester", "subagent/devops"],
   "permissions": { "rules": [
     { "capability": "subagent", "match": ["dev", "reviewer", "tester", "devops"], "effect": "allow" },
-    { "capability": "shell", "match": ["git status*", "git log*", "git diff*", "git branch*", "git show*", "ls*", "pwd"], "effect": "allow" }
+    { "capability": "shell", "match": ["git status*", "git log*", "git diff*", "git branch*", "git show*", "ls*", "pwd", "git add*", "git commit*", "git switch*", "git checkout -b*", "git restore --staged*", "git pull --ff-only*", "cfn-lint*", "aws cloudformation validate-template*", "aws cloudformation create-change-set*", "aws cloudformation describe-change-set*", "aws cloudformation describe-stacks*", "aws cloudformation describe-stack-events*", "aws cloudformation list-change-sets*", "aws cloudformation delete-change-set*", "terraform fmt*", "terraform init*", "terraform validate*", "terraform plan*", "terraform show*", "gh pr view*", "gh pr diff*", "gh pr comment*"], "effect": "allow" }
   ]}
 }
