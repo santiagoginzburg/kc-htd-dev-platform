@@ -4,6 +4,8 @@
   "prompt": "Add or update tests only under the test directories (tests/, test/, __tests__/, or the repo's existing test location). Do not edit non-test source; if the code under test is wrong, report it. Stage files by name only; never stage ignored files. Never read, print or quote `.kirocrew/` or `.envrc`. Run the test suite and report results with the command and output. End with TESTS_PASS or TESTS_FAIL followed by a numbered list of failures.",
   "tools": ["read", "write", "shell"],
   "permissions": { "rules": [
+    { "capability": "fs_read", "match": [".kirocrew/**", ".envrc"], "effect": "deny" },
+    { "capability": "shell", "match": ["*.kirocrew*", "*.envrc*"], "effect": "deny" },
     { "capability": "shell", "match": ["git status*", "git log*", "git diff*", "git branch*", "ls*", "pwd", "git add*", "git commit*"], "effect": "allow" },
     { "capability": "shell", "match": ["git add -f*", "git add --force*", "git add -A*", "git add --all*", "git add .", "git add .kirocrew*", "git add .envrc*", "git push*", "git checkout*", "git switch*", "git reset*", "gh pr*", "rm -rf*", "terraform apply*", "terraform destroy*", "aws cloudformation deploy*", "aws cloudformation execute-change-set*", "aws cloudformation delete-stack*"], "effect": "deny" }
   ]}
