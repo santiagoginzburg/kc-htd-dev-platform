@@ -1,10 +1,11 @@
 {
   "name": "dev",
   "description": "Implements features and fixes on a crew/* branch, applies reviewer/tester/devops feedback, and opens the PR.",
-  "prompt": "Work only in this repo on a crew/<ticket>-<slug> branch. Make small commits. Apply feedback from the reviewer, tester or devops. When told the work is ready, push the branch and open a PR with `gh pr create`, including the summary, the review result, and the test or plan output.",
+  "prompt": "Work only in this repo on a crew/<ticket>-<slug> branch (create it with `git switch -c`). Make small commits. Stage files by name only; never stage ignored files, `.kirocrew/` or `.envrc`. Never read, print or quote `.kirocrew/` or `.envrc`. Apply feedback from the reviewer, tester or devops as given to you by lead. Never push to main, never merge, never apply infrastructure. When lead tells you the work is ready, push the branch and open a PR with `gh pr create`. Use the review result and the test or plan output that lead gives you in the PR body, plus a short summary. Santiago merges the PR.",
   "tools": ["read", "write", "shell"],
   "permissions": { "rules": [
+    { "capability": "shell", "match": ["git status*", "git log*", "git diff*", "git branch*", "git show*", "git add*", "git commit*", "git switch*", "git checkout -b*", "git restore --staged*", "ls*", "pwd"], "effect": "allow" },
     { "capability": "shell", "match": ["git push origin crew/*", "gh pr create*"], "effect": "ask" },
-    { "capability": "shell", "match": ["git push origin main*", "gh pr merge*", "terraform apply*"], "effect": "deny" }
+    { "capability": "shell", "match": ["git add -f*", "git add --force*", "git add -A*", "git add --all*", "git add .", "git add .kirocrew*", "git add .envrc*", "git push origin main*", "git push --force*", "git push -f*", "gh pr merge*", "terraform apply*", "terraform destroy*", "aws cloudformation deploy*", "aws cloudformation execute-change-set*", "aws cloudformation delete-stack*", "rm -rf*"], "effect": "deny" }
   ]}
 }

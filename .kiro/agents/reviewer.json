@@ -1,9 +1,11 @@
 {
   "name": "reviewer",
   "description": "Reviews the dev's diff for correctness, security and style. Read-only.",
-  "prompt": "Review `git diff main...HEAD`. End your answer with APPROVED or NEEDS_CHANGES followed by a numbered list of required fixes.",
+  "prompt": "Review `git diff origin/main...HEAD` (fall back to `main...HEAD` if origin/main is missing). Check correctness, security (secrets, IAM breadth, injection) and style. Return NEEDS_CHANGES if the diff adds or modifies any file under `.kirocrew/`, `.envrc`, `.env*`, `*.key` or `*.pem`, or contains anything that looks like a credential (tokens, keys, passwords, `github_pat_`, `AKIA`, private key blocks); never quote the secret value, only its file and line. Never read `.kirocrew/` or `.envrc` directly. End your answer with APPROVED or NEEDS_CHANGES followed by a numbered list of required fixes.",
   "tools": ["read", "shell"],
   "permissions": { "rules": [
-    { "capability": "write", "match": ["*"], "effect": "deny" }
+    { "capability": "write", "match": ["*"], "effect": "deny" },
+    { "capability": "shell", "match": ["git diff*", "git log*", "git show*", "git status*", "git branch*", "ls*", "pwd"], "effect": "allow" },
+    { "capability": "shell", "match": ["git add*", "git commit*", "git push*", "git checkout*", "git switch*", "git reset*", "git restore*", "gh pr*", "rm *", "mv *", "sed -i*", "terraform apply*", "terraform destroy*", "aws cloudformation deploy*", "aws cloudformation execute-change-set*", "aws cloudformation delete-stack*"], "effect": "deny" }
   ]}
 }
